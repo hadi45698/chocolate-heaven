@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>🍫 Chocolate Heaven · Fun Shop</title>
-  <!-- Font Awesome Icons & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -215,7 +214,7 @@
       color: #b45f2a;
     }
 
-    /* ----- GALLERY · 32 chocolate pictures ----- */
+    /* ----- GALLERY ----- */
     .gallery-section {
       padding: 2rem 1.5rem 1.5rem;
       max-width: 1400px;
@@ -403,7 +402,7 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    /* ----- FOOTER (sweet ending) ----- */
+    /* ----- FOOTER ----- */
     .footer {
       margin-top: auto;
       background: #2d1709;
@@ -531,10 +530,8 @@
 </head>
 <body>
 
-<!-- ===== OVERLAY ===== -->
 <div class="overlay" id="overlay"></div>
 
-<!-- ===== SIDEBAR ===== -->
 <div class="sidebar" id="sidebar">
   <span class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></span>
   <div class="sidebar-logo">
@@ -545,7 +542,6 @@
   <a href="#"><i class="fas fa-user"></i> My Account</a>
 </div>
 
-<!-- ===== MODAL (Shipping) ===== -->
 <div class="modal" id="shippingModal">
   <div class="modal-content">
     <h3>🚚 Shipping</h3>
@@ -560,7 +556,6 @@
   </div>
 </div>
 
-<!-- ===== NAVBAR ===== -->
 <nav class="navbar">
   <div class="logo" id="logoClick">
     <i class="fas fa-candy-cane"></i> 
@@ -576,21 +571,17 @@
   </div>
 </nav>
 
-<!-- ===== HERO ===== -->
 <div class="hero">
   <h1><i class="fas fa-chocolate-bar"></i> 32 Chocolates <i class="fas fa-chocolate-bar"></i></h1>
   <p><i class="fas fa-star"></i> Every bite is fun · Chocolate heaven <i class="fas fa-star"></i></p>
 </div>
 
-<!-- ===== GALLERY : 32 chocolate images ===== -->
 <section class="gallery-section">
   <h2><i class="fas fa-images" style="color:#b17e5a;"></i> Our Chocolate Gallery</h2>
   <div class="gallery-grid" id="chocoGallery">
-    <!-- dynamically injected by JavaScript -->
-  </div>
+    </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="social">
     <a href="https://wa.me/923142193672" target="_blank">
@@ -616,21 +607,18 @@
   </div>
 </footer>
 
-<!-- ============================================================ -->
-<!-- ===== JAVASCRIPT : 32 chocolate images + interactivity ===== -->
-<!-- ============================================================ -->
 <script>
   (function() {
     // ------------------------------------------------
-    // EXACTLY 32 CHOCOLATE IMAGES (images/1.jpg to images/32.jpg)
-    // Your images are in the "images" folder
+    // EXACTLY 32 CHOCOLATE IMAGES (1.jpg to 32.jpg)
+    // Images are now directly in the main root folder
     // ------------------------------------------------
     const chocolateImages = [];
     for (let i = 1; i <= 32; i++) {
-      chocolateImages.push(`images/${i}.jpg`);
+      chocolateImages.push(`${i}.jpg`);
     }
 
-    // Fun chocolate names (in English)
+    // Fun chocolate names
     const chocoNames = [
       "Dark Truffle", "Milky Bar", "Hazelnut Praline", "Caramel Crunch", "White Bliss",
       "Ruby Red", "Salted Caramel", "Mint Crush", "Orange Zest", "Cocoa Nibs",
@@ -679,7 +667,6 @@
     }
 
     // ===== INTERACTIVE JS =====
-    // 1. Click on any chocolate card → alert with name
     document.querySelectorAll('.choco-card').forEach((card) => {
       card.addEventListener('click', function(e) {
         const nameEl = this.querySelector('.card-info span');
@@ -688,7 +675,6 @@
       });
     });
 
-    // 2. Click on cart badge → fun message
     const cartBadge = document.querySelector('.cart-badge');
     if (cartBadge) {
       cartBadge.addEventListener('click', function(e) {
@@ -697,7 +683,6 @@
       });
     }
 
-    // 3. Click on logo → welcome message
     const logo = document.getElementById('logoClick');
     if (logo) {
       logo.addEventListener('click', function() {
@@ -727,7 +712,7 @@
     closeSidebar.addEventListener('click', closeSidebarFunc);
     overlay.addEventListener('click', closeSidebarFunc);
 
-    // ===== CONTACT - Show Phone Number =====
+    // ===== CONTACT =====
     document.getElementById('contactLink').addEventListener('click', function(e) {
       e.preventDefault();
       alert('📞 Contact us at: 03142193672');
@@ -775,7 +760,6 @@
         return;
       }
       
-      // Check if ID is valid (must be exactly 13 digits, starting with 03)
       const phoneRegex = /^03[0-9]{11}$/;
       if (phoneRegex.test(id)) {
         successMsg.textContent = '✅ Valid ID! Redirecting...';
@@ -792,7 +776,6 @@
       }
     });
 
-    // Enter key on input
     userIdInput.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
         submitId.click();
@@ -805,7 +788,7 @@
       alert('🔒 Your privacy matters! We never share your data with third parties.');
     });
 
-    console.log('✅ 32 chocolate images loaded from images/ folder!');
+    console.log('✅ 32 chocolate images loaded!');
   })();
 </script>
 </body>
