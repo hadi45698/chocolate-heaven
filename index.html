@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍫 Chocolate Heaven · Fun Shop</title>
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fcf3e6;
+      color: #3e2c1b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ----- NAVBAR (fun & crunchy) ----- */
+    .navbar {
+      background: linear-gradient(145deg, #4d2e1b, #3a1f0f);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      border-bottom: 4px solid #d9a066;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: #f7d9b0;
+      text-shadow: 3px 3px 0 #5a2e1a;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .logo i {
+      color: #f7c35b;
+      font-size: 2.6rem;
+      filter: drop-shadow(0 4px 4px #3f210e);
+    }
+
+    /* ----- HAMBURGER MENU ----- */
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      color: #f7d9b0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      transition: 0.3s;
+    }
+    .hamburger:hover {
+      color: #f7c35b;
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #f5e1c4;
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      transition: 0.25s ease;
+      background: transparent;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a i {
+      margin-right: 6px;
+    }
+    .nav-links a:hover {
+      background: #d9a066;
+      color: #2d1709;
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #f7c35b;
+    }
+    .nav-links .cart-badge {
+      background: #e6b47a;
+      color: #2d1709;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin-left: 4px;
+      cursor: pointer;
+    }
+
+    /* ----- SIDEBAR (Mobile) ----- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 280px;
+      height: 100%;
+      background: linear-gradient(180deg, #4d2e1b, #2d1709);
+      padding: 2rem 1.5rem;
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+      overflow-y: auto;
+    }
+    .sidebar.active {
+      left: 0;
+    }
+    .sidebar .close-btn {
+      color: #f7d9b0;
+      font-size: 2rem;
+      cursor: pointer;
+      float: right;
+      transition: 0.3s;
+    }
+    .sidebar .close-btn:hover {
+      color: #f7c35b;
+      transform: rotate(90deg);
+    }
+    .sidebar .sidebar-logo {
+      color: #f7d9b0;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      margin-top: 1rem;
+      text-shadow: 2px 2px 0 #5a2e1a;
+    }
+    .sidebar .sidebar-logo i {
+      color: #f7c35b;
+      margin-right: 8px;
+    }
+    .sidebar a {
+      display: block;
+      color: #f5e1c4;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.25s;
+      margin-bottom: 0.3rem;
+    }
+    .sidebar a:hover {
+      background: #d9a066;
+      color: #2d1709;
+    }
+    .sidebar a i {
+      margin-right: 12px;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 999;
+      display: none;
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    /* ----- HERO (fun zone) ----- */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 1.5rem;
+      background: radial-gradient(circle at 20% 30%, #f7e0c5, #ecceb0);
+      border-bottom: 6px dashed #b17e5a;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.6rem;
+      color: #3f1f0b;
+      text-shadow: 4px 4px 0 #dba879;
+      letter-spacing: 2px;
+    }
+    .hero h1 i {
+      color: #b45f2a;
+      margin: 0 8px;
+    }
+    .hero p {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #4b2a12;
+      background: rgba(255, 215, 175, 0.7);
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      margin-top: 8px;
+      box-shadow: 0 4px 10px rgba(110, 60, 20, 0.2);
+    }
+    .hero p i {
+      color: #b45f2a;
+    }
+
+    /* ----- GALLERY · 32 chocolate pictures ----- */
+    .gallery-section {
+      padding: 2rem 1.5rem 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .gallery-section h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.6rem;
+      color: #3f1f0b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 12px solid #b17e5a;
+      padding-left: 20px;
+      margin-bottom: 2rem;
+      background: linear-gradient(to right, #efd5b8, transparent);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.4rem;
+      justify-content: center;
+    }
+    .choco-card {
+      background: #fffaf2;
+      border-radius: 30px 12px 30px 12px;
+      box-shadow: 0 10px 20px rgba(80, 40, 15, 0.2);
+      overflow: hidden;
+      transition: 0.25s ease;
+      border: 3px solid #eccbad;
+      transform: rotate(0deg);
+      cursor: pointer;
+    }
+    .choco-card:hover {
+      transform: scale(1.02) rotate(0.5deg);
+      border-color: #d68f4c;
+      box-shadow: 0 16px 32px rgba(160, 80, 20, 0.3);
+    }
+    .choco-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 4px solid #dba879;
+      background: #f5e3d0;
+    }
+    .choco-card .card-info {
+      padding: 0.6rem 0.8rem 0.9rem;
+      background: #fcf3e6;
+      text-align: center;
+      font-weight: 700;
+      color: #4d2e1b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .choco-card .card-info span {
+      background: #b17e5a;
+      padding: 0.2rem 0.9rem;
+      border-radius: 50px;
+      color: white;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .card-info i {
+      color: #b45f2a;
+      margin-right: 5px;
+    }
+
+    /* ----- MODAL (Shipping) ----- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #fffaf2;
+      border-radius: 30px;
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease;
+      border: 4px solid #d9a066;
+    }
+    .modal-content h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      color: #3f1f0b;
+      margin-bottom: 0.5rem;
+    }
+    .modal-content p {
+      color: #5a3a20;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #dba879;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Quicksand', sans-serif;
+      outline: none;
+      transition: 0.3s;
+      background: #fff;
+      color: #3e2c1b;
+    }
+    .modal-content input:focus {
+      border-color: #b45f2a;
+      box-shadow: 0 0 12px rgba(180, 95, 42, 0.3);
+    }
+    .modal-content .modal-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+    .modal-content .modal-btns button {
+      padding: 0.6rem 2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .modal-content .modal-btns .btn-submit {
+      background: #b45f2a;
+      color: white;
+    }
+    .modal-content .modal-btns .btn-submit:hover {
+      background: #8a471f;
+      transform: scale(1.05);
+    }
+    .modal-content .modal-btns .btn-cancel {
+      background: #e6b47a;
+      color: #2d1709;
+    }
+    .modal-content .modal-btns .btn-cancel:hover {
+      background: #d9a066;
+      transform: scale(1.05);
+    }
+    .modal-content .error-msg {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      display: none;
+      font-weight: 600;
+    }
+    .modal-content .error-msg.show {
+      display: block;
+    }
+    .modal-content .success-msg {
+      color: #27ae60;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      display: none;
+      font-weight: 600;
+    }
+    .modal-content .success-msg.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ----- FOOTER (sweet ending) ----- */
+    .footer {
+      margin-top: auto;
+      background: #2d1709;
+      color: #efdcc9;
+      padding: 2rem 2rem 1.2rem;
+      border-top: 8px solid #d9a066;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer .social i {
+      font-size: 2rem;
+      margin: 0 10px;
+      color: #dba879;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .footer .social i:hover {
+      color: #f7c35b;
+      transform: scale(1.2);
+    }
+    .footer .copy {
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+    .footer .copy i {
+      color: #e67e22;
+      margin: 0 4px;
+    }
+    .footer .footer-links a {
+      color: #dba879;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .footer .footer-links a:hover {
+      border-bottom-color: #f7c35b;
+      color: #f7d9b0;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
+      }
+      .gallery-section {
+        padding: 1.5rem 0.8rem;
+      }
+      .gallery-section h2 {
+        font-size: 1.8rem;
+        padding-left: 12px;
+        border-left-width: 8px;
+      }
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+        padding: 1.5rem 1rem;
+      }
+      .modal-content {
+        padding: 2rem 1.5rem;
+        width: 95%;
+      }
+      .modal-content h3 {
+        font-size: 1.5rem;
+      }
+      .footer .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .footer .footer-links a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        padding: 0.2rem 1rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .logo i {
+        font-size: 2rem;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+      .choco-card img {
+        height: 140px;
+      }
+      .modal-content .modal-btns {
+        flex-direction: column;
+      }
+      .modal-content .modal-btns button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== OVERLAY ===== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></span>
+  <div class="sidebar-logo">
+    <i class="fas fa-candy-cane"></i> Chocolate Heaven
+  </div>
+  <a href="#"><i class="fas fa-home"></i> Home</a>
+  <a href="#"><i class="fas fa-shopping-cart"></i> Cart <span style="background:#e6b47a;padding:0.1rem 0.6rem;border-radius:30px;color:#2d1709;font-size:0.8rem;">🍫</span></a>
+  <a href="#"><i class="fas fa-user"></i> My Account</a>
+</div>
+
+<!-- ===== MODAL (Shipping) ===== -->
+<div class="modal" id="shippingModal">
+  <div class="modal-content">
+    <h3>🚚 Shipping</h3>
+    <p>Enter your ID to track your order</p>
+    <input type="text" id="userIdInput" placeholder="Enter your ID..." />
+    <div class="error-msg" id="errorMsg">❌ Invalid ID! Please try again.</div>
+    <div class="success-msg" id="successMsg">✅ Valid ID! Redirecting...</div>
+    <div class="modal-btns">
+      <button class="btn-submit" id="submitId">Submit</button>
+      <button class="btn-cancel" id="cancelModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo" id="logoClick">
+    <i class="fas fa-candy-cane"></i> 
+    Chocolate <span style="color:#f7c35b;">Heaven</span>
+  </div>
+  <button class="hamburger" id="hamburgerBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="nav-links">
+    <a href="#"><i class="fas fa-home"></i> Home</a>
+    <a href="#"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-badge">🍫</span></a>
+    <a href="#"><i class="fas fa-user"></i> My</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1><i class="fas fa-chocolate-bar"></i> 32 Chocolates <i class="fas fa-chocolate-bar"></i></h1>
+  <p><i class="fas fa-star"></i> Every bite is fun · Chocolate heaven <i class="fas fa-star"></i></p>
+</div>
+
+<!-- ===== GALLERY : 32 chocolate images ===== -->
+<section class="gallery-section">
+  <h2><i class="fas fa-images" style="color:#b17e5a;"></i> Our Chocolate Gallery</h2>
+  <div class="gallery-grid" id="chocoGallery">
+    <!-- dynamically injected by JavaScript -->
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="social">
+    <a href="https://wa.me/923142193672" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.instagram.com/hadi_khan_1_2?igsh=MWt3ejl6Y254Ynh6NA==" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/share/1EgYtZnTxv/" target="_blank">
+        <i class="fab fa-facebook"></i>
+    </a>
+    <a href="mailto:hadialtaf05@gmail.com">
+        <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+  <div class="copy">
+    Made with <i class="fas fa-heart"></i> by Hadi
+  </div>
+  <div class="footer-links">
+    <a href="#" id="privacyLink">Privacy</a>
+    <a href="#" id="contactLink">Contact</a>
+    <a href="#" id="shippingLink">Shipping</a>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- ===== JAVASCRIPT : 32 chocolate images + interactivity ===== -->
+<!-- ============================================================ -->
+<script>
+  (function() {
+    // ------------------------------------------------
+    // EXACTLY 32 CHOCOLATE IMAGES (images/1.jpg to images/32.jpg)
+    // Your images are in the "images" folder
+    // ------------------------------------------------
+    const chocolateImages = [];
+    for (let i = 1; i <= 32; i++) {
+      chocolateImages.push(`images/${i}.jpg`);
+    }
+
+    // Fun chocolate names (in English)
+    const chocoNames = [
+      "Dark Truffle", "Milky Bar", "Hazelnut Praline", "Caramel Crunch", "White Bliss",
+      "Ruby Red", "Salted Caramel", "Mint Crush", "Orange Zest", "Cocoa Nibs",
+      "Fudgy Brownie", "Crispy Wafer", "Butter Scotch", "Raspberry Delight", "Coffee Bean",
+      "Coconut Milk", "Pistachio Paradise", "Chili Fusion", "Lavender Honey", "Mocha Bliss",
+      "Golden Caramel", "Black Forest", "Triple Choc", "Marshmallow Puff", "Strawberry Cheesecake",
+      "Peanut Butter Cup", "Praline Crunch", "Cocoa Love", "Honey Nut", "Rocket Choc",
+      "Burst Berry", "Chocolate Fondue"
+    ];
+
+    const gallery = document.getElementById('chocoGallery');
+    if (!gallery) return;
+
+    // Generate 32 chocolate cards
+    const totalCards = 32;
+    for (let i = 0; i < totalCards; i++) {
+      const imgSrc = chocolateImages[i];
+      const nameIndex = i % chocoNames.length;
+      const card = document.createElement('div');
+      card.className = 'choco-card';
+
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = chocoNames[nameIndex] + ' chocolate';
+      img.loading = 'lazy';
+
+      // Fallback if image doesn't load
+      img.onerror = function() {
+        this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"%3E%3Crect width="200" height="200" fill="%23f5e3d0"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" dy=".3em" font-family="Arial" font-size="40" fill="%23997a5c"%3E🍫%3C/text%3E%3C/svg%3E';
+      };
+
+      const info = document.createElement('div');
+      info.className = 'card-info';
+      
+      const nameSpan = document.createElement('span');
+      nameSpan.innerHTML = `<i class="fas fa-candy-cane"></i> ${chocoNames[nameIndex]}`;
+      
+      const badge = document.createElement('span');
+      badge.textContent = '🍫';
+      
+      info.appendChild(nameSpan);
+      info.appendChild(badge);
+      card.appendChild(img);
+      card.appendChild(info);
+      gallery.appendChild(card);
+    }
+
+    // ===== INTERACTIVE JS =====
+    // 1. Click on any chocolate card → alert with name
+    document.querySelectorAll('.choco-card').forEach((card) => {
+      card.addEventListener('click', function(e) {
+        const nameEl = this.querySelector('.card-info span');
+        const name = nameEl ? nameEl.innerText : 'Chocolate';
+        alert(`🍫 Wow! You picked ${name}! \nThis chocolate will make your day sweeter 😍`);
+      });
+    });
+
+    // 2. Click on cart badge → fun message
+    const cartBadge = document.querySelector('.cart-badge');
+    if (cartBadge) {
+      cartBadge.addEventListener('click', function(e) {
+        e.stopPropagation();
+        alert('🛒 Your cart has 0 chocolates, but your heart has 30+! 😄');
+      });
+    }
+
+    // 3. Click on logo → welcome message
+    const logo = document.getElementById('logoClick');
+    if (logo) {
+      logo.addEventListener('click', function() {
+        alert('🍫 Welcome to Chocolate Heaven! Enjoy the fun! 😎');
+      });
+    }
+
+    // ===== SIDEBAR =====
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeSidebar = document.getElementById('closeSidebar');
+
+    function openSidebar() {
+      sidebar.classList.add('active');
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebarFunc() {
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', openSidebar);
+    closeSidebar.addEventListener('click', closeSidebarFunc);
+    overlay.addEventListener('click', closeSidebarFunc);
+
+    // ===== CONTACT - Show Phone Number =====
+    document.getElementById('contactLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('📞 Contact us at: 03142193672');
+    });
+
+    // ===== SHIPPING MODAL =====
+    const shippingModal = document.getElementById('shippingModal');
+    const shippingLink = document.getElementById('shippingLink');
+    const cancelModal = document.getElementById('cancelModal');
+    const submitId = document.getElementById('submitId');
+    const userIdInput = document.getElementById('userIdInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+
+    function openModal() {
+      shippingModal.classList.add('active');
+      userIdInput.value = '';
+      errorMsg.classList.remove('show');
+      successMsg.classList.remove('show');
+      userIdInput.focus();
+    }
+
+    function closeModal() {
+      shippingModal.classList.remove('active');
+    }
+
+    shippingLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      openModal();
+    });
+
+    cancelModal.addEventListener('click', closeModal);
+    shippingModal.addEventListener('click', function(e) {
+      if (e.target === shippingModal) closeModal();
+    });
+
+    submitId.addEventListener('click', function() {
+      const id = userIdInput.value.trim();
+      errorMsg.classList.remove('show');
+      successMsg.classList.remove('show');
+      
+      if (id === '') {
+        errorMsg.textContent = '❌ Please enter your ID!';
+        errorMsg.classList.add('show');
+        return;
+      }
+      
+      // Check if ID is valid (must be exactly 13 digits, starting with 03)
+      const phoneRegex = /^03[0-9]{11}$/;
+      if (phoneRegex.test(id)) {
+        successMsg.textContent = '✅ Valid ID! Redirecting...';
+        successMsg.classList.add('show');
+        setTimeout(() => {
+          closeModal();
+          alert('✅ ID verified! Your order is on the way! 🚚');
+        }, 1500);
+      } else {
+        errorMsg.textContent = '❌ Invalid ID! Please enter a valid 13-digit number (e.g., 03142193672)';
+        errorMsg.classList.add('show');
+        userIdInput.value = '';
+        userIdInput.focus();
+      }
+    });
+
+    // Enter key on input
+    userIdInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        submitId.click();
+      }
+    });
+
+    // ===== PRIVACY =====
+    document.getElementById('privacyLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('🔒 Your privacy matters! We never share your data with third parties.');
+    });
+
+    console.log('✅ 32 chocolate images loaded from images/ folder!');
+  })();
+</script>
+</body>
+</html>
